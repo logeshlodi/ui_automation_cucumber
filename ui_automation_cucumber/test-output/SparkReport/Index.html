@@ -35,7 +35,7 @@
 <a href="#"><span class="badge badge-primary">Automation Report</span></a>
 </li>
 <li class="m-r-10">
-<a href="#"><span class="badge badge-primary">Feb 24, 2022 04:34:29 pm</span></a>
+<a href="#"><span class="badge badge-primary">Feb 26, 2022 04:32:05 pm</span></a>
 </li>
 </ul>
 </div>
@@ -45,11 +45,6 @@
 <li class="nav-item dropdown" onclick="toggleView('test-view')">
 <a id="nav-test" class="dropdown-toggle" href="#">
 <span class="ico"><i class="fa fa-list"></i></span>
-</a>
-</li>
-<li class="nav-item dropdown" onclick="toggleView('exception-view')">
-<a id="nav-exception" class="dropdown-toggle" href="#">
-<span class="ico"><i class="fa fa-bug"></i></span>
 </a>
 </li>
 <li class="nav-item dropdown" onclick="toggleView('category-view')">
@@ -77,7 +72,6 @@
 <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
 <ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
 <a class="dropdown-item" status="pass" href="#"><span>Pass</span><span class="status success"></span></a>
-<a class="dropdown-item" status="fail" href="#"><span>Fail</span><span class="status danger"></span></a>
 <div class="dropdown-divider"></div>
 <a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
 </ul>
@@ -85,7 +79,7 @@
 <li class="dropdown">
 <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-tag"></i></a>
 <ul id="tag-toggle" class="dropdown-menu dropdown-md p-v-0">
-<a class="dropdown-item" href="#">@GetCEOName</a><a class="dropdown-item" href="#">@timesheets</a>
+<a class="dropdown-item" href="#">@timesheets</a><a class="dropdown-item" href="#">@GetCEOName</a>
 </ul>
 </li>
 </ul>
@@ -98,7 +92,7 @@
           <div class="test-detail">
             <p class="name">This feature is to get the CEO name from the OrangeHRM application</p>
             <p class="text-sm">
-              <span>4:34:31 pm</span> / <span>00:00:29:753</span>
+              <span>4:32:08 pm</span> / <span>00:00:24:256</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -107,9 +101,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">This feature is to get the CEO name from the OrangeHRM application</h5>
-<span class='badge badge-success'>02.24.2022 4:34:31 pm</span>
-<span class='badge badge-danger'>02.24.2022 4:35:01 pm</span>
-<span class='badge badge-default'>00:00:29:753</span>
+<span class='badge badge-success'>02.26.2022 4:32:08 pm</span>
+<span class='badge badge-danger'>02.26.2022 4:32:32 pm</span>
+<span class='badge badge-default'>00:00:24:256</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
 <span class='badge badge-default pointer float-right ml-1 et'><i class="fa fa-chevron-down"></i></span>
 <span class='badge badge-default pointer float-right ct'><i class="fa fa-chevron-up"></i></span>
@@ -157,25 +151,25 @@
 </div>
           </div>
         </li>
-        <li class="test-item"  status="fail" test-id="15"
+        <li class="test-item"  status="pass" test-id="15"
           author=""
           tag=""
           device="">
           <div class="test-detail">
             <p class="name">This feature is to get pending timesheet</p>
             <p class="text-sm">
-              <span>4:35:01 pm</span> / <span>00:00:00:066</span>
-              <span class="badge fail-bg log float-right">Fail</span>
+              <span>4:32:32 pm</span> / <span>00:00:03:134</span>
+              <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
           <div class="test-contents d-none">
 <div class="detail-head">
 <div class="p-v-10">
 <div class="info">
-<h5 class="test-status text-fail">This feature is to get pending timesheet</h5>
-<span class='badge badge-success'>02.24.2022 4:35:01 pm</span>
-<span class='badge badge-danger'>02.24.2022 4:35:01 pm</span>
-<span class='badge badge-default'>00:00:00:066</span>
+<h5 class="test-status text-pass">This feature is to get pending timesheet</h5>
+<span class='badge badge-success'>02.26.2022 4:32:32 pm</span>
+<span class='badge badge-danger'>02.26.2022 4:32:35 pm</span>
+<span class='badge badge-default'>00:00:03:134</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=15</span>
 <span class='badge badge-default pointer float-right ml-1 et'><i class="fa fa-chevron-down"></i></span>
 <span class='badge badge-default pointer float-right ct'><i class="fa fa-chevron-up"></i></span>
@@ -187,73 +181,34 @@
   <div class="card">
     <div class="card-header" role="tab">
       <div class="card-title">
-        <div class="node" id="16"><span class="badge log fail-bg mr-2">Fail</span>This test is to verify the pending timesheet</div>
+        <div class="node" id="16"><span class="badge log pass-bg mr-2">Pass</span>This test is to verify the pending timesheet</div>
       </div>
     </div>
-        <div class="">
+        <div class="collapse">
           <div class="card-body">
-              <div class="step fail-bg" title="com.step_definitions.Verify_PendingTimesheet_StepDef.the_user_is_on_the_homepage()">
+              <div class="step pass-bg" title="com.step_definitions.Verify_PendingTimesheet_StepDef.the_user_is_on_the_homepage()">
                 <span>Given the user is on the homepage</span>
       <div>
-        <textarea disabled class="code-block">org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
-Build info: version: '4.0.0-beta-3', revision: '5d108f9a67'
-System info: host: 'DESKTOP-H369NVH', ip: '192.168.1.7', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '16'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [null, screenshot {}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 98.0.4758.102, chrome: {chromedriverVersion: 98.0.4758.102 (273bf7ac8c90..., userDataDir: C:\Users\HP\AppData\Local\T...}, goog:chromeOptions: {debuggerAddress: localhost:50469}, javascriptEnabled: true, networkConnectionEnabled: false, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, proxy: Proxy(), se:cdp: ws://localhost:50469/devtoo..., se:cdpVersion: 98.0.4758.102, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:virtualAuthenticators: true}
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:145)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:153)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:128)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:619)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:674)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:678)
-	at org.openqa.selenium.remote.RemoteWebDriver.getScreenshotAs(RemoteWebDriver.java:354)
-	at com.utilities.CommonUtils.takeScreenshot(CommonUtils.java:96)
-	at com.step_definitions.Verify_PendingTimesheet_StepDef.the_user_is_on_the_homepage(Verify_PendingTimesheet_StepDef.java:32)
-	at ✽.the user is on the homepage(classpath:features/Verify_Pending_TimeSheet.feature:4)
-</textarea>
-      
       </div>
               </div>
-              <div class="step fail-bg" title="AFTER_STEP">
-                <span>com.step_definitions.Common_StepDef.attachScreenshot(io.cucumber.java.Scenario)</span>
-      <div>
-        <textarea disabled class="code-block">org.openqa.selenium.NoSuchSessionException: Session ID is null. Using WebDriver after calling quit()?
-Build info: version: '4.0.0-beta-3', revision: '5d108f9a67'
-System info: host: 'DESKTOP-H369NVH', ip: '192.168.1.7', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '16'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [null, screenshot {}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 98.0.4758.102, chrome: {chromedriverVersion: 98.0.4758.102 (273bf7ac8c90..., userDataDir: C:\Users\HP\AppData\Local\T...}, goog:chromeOptions: {debuggerAddress: localhost:50469}, javascriptEnabled: true, networkConnectionEnabled: false, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, proxy: Proxy(), se:cdp: ws://localhost:50469/devtoo..., se:cdpVersion: 98.0.4758.102, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:virtualAuthenticators: true}
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:145)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:153)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:128)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:619)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:674)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:678)
-	at org.openqa.selenium.remote.RemoteWebDriver.getScreenshotAs(RemoteWebDriver.java:354)
-	at com.step_definitions.Common_StepDef.attachScreenshot(Common_StepDef.java:97)
-</textarea>
-      
-      </div>
-              </div>
-              <div class="step skip-bg" title="com.step_definitions.Verify_PendingTimesheet_StepDef.the_user_clicks_on_the_time_option_from_the_menu()">
+              <div class="step pass-bg" title="com.step_definitions.Verify_PendingTimesheet_StepDef.the_user_clicks_on_the_time_option_from_the_menu()">
                 <span>When the user clicks on the time option from the menu</span>
-      <div>Step skipped
+      <div>
       </div>
               </div>
-              <div class="step skip-bg" title="com.step_definitions.Verify_PendingTimesheet_StepDef.the_user_enters_the_name_as(java.lang.String)">
+              <div class="step pass-bg" title="com.step_definitions.Verify_PendingTimesheet_StepDef.the_user_enters_the_name_as(java.lang.String)">
                 <span>And the user enters the name as "John Smith"</span>
-      <div>Step skipped
+      <div>
       </div>
               </div>
-              <div class="step skip-bg" title="com.step_definitions.Verify_PendingTimesheet_StepDef.clicks_on_the_view_button()">
+              <div class="step pass-bg" title="com.step_definitions.Verify_PendingTimesheet_StepDef.clicks_on_the_view_button()">
                 <span>And clicks on the View button</span>
-      <div>Step skipped
+      <div>
       </div>
               </div>
-              <div class="step skip-bg" title="com.step_definitions.Verify_PendingTimesheet_StepDef.the_user_should_see_the_message_as(java.lang.String)">
+              <div class="step pass-bg" title="com.step_definitions.Verify_PendingTimesheet_StepDef.the_user_should_see_the_message_as(java.lang.String)">
                 <span>Then the user should see the message as "No Timesheets Found"</span>
-      <div>Step skipped
+      <div>
       </div>
               </div>
           </div>
@@ -271,26 +226,26 @@ Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 9
 </div>
 <div class="test-content-detail"><div class="detail-body"></div></div>
 </div></div>
-<div class="test-wrapper row view exception-view attributes-view">
+<div class="test-wrapper row view category-view attributes-view">
 <div class="test-list">
 <div class="test-list-tools">
-<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Exception</span></a></li></ul>
-<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">1</span></a></li></ul>
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Category</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">2</span></a></li></ul>
 </div>
 <div class="test-list-wrapper scrollable">
 <ul class="test-list-item">
 <li class="test-item">
 <div class="test-detail">
 <span class="meta">
-<span class='badge log badge-danger'>2</span>
+<span class='badge log pass-bg'>1</span>
 </span>
-<p class="name">org.openqa.selenium.NoSuchSessionException</p>
-<p class="duration text-sm">2 tests</p>
+<p class="name">@timesheets</p>
+<p class="duration text-sm">1 tests</p>
 </div>
 <div class="test-contents d-none">
 <div class="info">
-<h4>org.openqa.selenium.NoSuchSessionException</h4>
-<span status="fail" class='badge log badge-danger'>2 failed</span>
+<h4>@timesheets</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
 </div>
 <table class='table table-sm mt-4'>
 <thead>
@@ -301,23 +256,13 @@ Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 9
 </tr>
 </thead>
 <tbody>
-<tr class="tag-test-status" status="fail">
-<td><span class="badge log fail-bg">Fail</span></td>
-<td>16:35:01 pm</td>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>16:32:32 pm</td>
 <td>
-<a href="#" class="linked" test-id='15' id='18'>Given the user is on the homepage</a>
+<a href="#" class="linked" test-id='15' id='16'>This test is to verify the pending timesheet</a>
 <div class="">
-<span class="badge badge-default">This feature is to get pending timesheet.This test is to verify the pending timesheet.Given the user is on the homepage</span>
-</div>
-</td>
-</tr>
-<tr class="tag-test-status" status="fail">
-<td><span class="badge log fail-bg">Fail</span></td>
-<td>16:35:01 pm</td>
-<td>
-<a href="#" class="linked" test-id='15' id='19'>com.step_definitions.Common_StepDef.attachScreenshot(io.cucumber.java.Scenario)</a>
-<div class="">
-<span class="badge badge-default">This feature is to get pending timesheet.This test is to verify the pending timesheet.com.step_definitions.Common_StepDef.attachScreenshot(io.cucumber.java.Scenario)</span>
+<span class="badge badge-default">This feature is to get pending timesheet.This test is to verify the pending timesheet</span>
 </div>
 </td>
 </tr>
@@ -325,22 +270,6 @@ Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 9
 </table>
 </div>
 </li>
-</ul>
-</div>
-</div>
-<div class="test-content scrollable">
-<div class="test-content-detail">
-<div class="detail-body"></div>
-</div>
-</div>
-</div><div class="test-wrapper row view category-view attributes-view">
-<div class="test-list">
-<div class="test-list-tools">
-<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Category</span></a></li></ul>
-<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">2</span></a></li></ul>
-</div>
-<div class="test-list-wrapper scrollable">
-<ul class="test-list-item">
 <li class="test-item">
 <div class="test-detail">
 <span class="meta">
@@ -365,47 +294,11 @@ Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 9
 <tbody>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>16:34:31 pm</td>
+<td>16:32:08 pm</td>
 <td>
 <a href="#" class="linked" test-id='1' id='2'>This test is to verify the CEO name</a>
 <div class="">
 <span class="badge badge-default">This feature is to get the CEO name from the OrangeHRM application.This test is to verify the CEO name</span>
-</div>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</li>
-<li class="test-item">
-<div class="test-detail">
-<span class="meta">
-<span class='badge log badge-danger'>1</span>
-</span>
-<p class="name">@timesheets</p>
-<p class="duration text-sm">1 tests</p>
-</div>
-<div class="test-contents d-none">
-<div class="info">
-<h4>@timesheets</h4>
-<span status="fail" class='badge log badge-danger'>1 failed</span>
-</div>
-<table class='table table-sm mt-4'>
-<thead>
-<tr>
-<th class="status-col">Status</th>
-<th class="timestamp-col">Timestamp</th>
-<th>TestName</th>
-</tr>
-</thead>
-<tbody>
-<tr class="tag-test-status" status="fail">
-<td><span class="badge log fail-bg">Fail</span></td>
-<td>16:35:01 pm</td>
-<td>
-<a href="#" class="linked" test-id='15' id='16'>This test is to verify the pending timesheet</a>
-<div class="">
-<span class="badge badge-default">This feature is to get pending timesheet.This test is to verify the pending timesheet</span>
 </div>
 </td>
 </tr>
@@ -426,25 +319,25 @@ Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 9
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0">Started</p>
-<h3>Feb 24, 2022 04:34:29 pm</h3>
+<h3>Feb 26, 2022 04:32:05 pm</h3>
 </div></div>
 </div>
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0">Ended</p>
-<h3>Feb 24, 2022 04:35:02 pm</h3>
+<h3>Feb 26, 2022 04:32:35 pm</h3>
 </div></div>
 </div>
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0 text-pass">Features Passed</p>
-<h3>1</h3>
+<h3>2</h3>
 </div></div>
 </div>
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0 text-fail">Features Failed</p>
-<h3>1</h3>
+<h3>0</h3>
 </div></div>
 </div>
 </div>
@@ -460,12 +353,12 @@ Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 9
 </div>
 </div>
 <div class="card-footer">
-<div><small data-tooltip='50%'>
-<b>1</b> features passed
+<div><small data-tooltip='100%'>
+<b>2</b> features passed
 </small>
 </div>
 <div>
-<small data-tooltip='50%'><b>1</b> features failed,
+<small data-tooltip='0%'><b>0</b> features failed,
 <b>0</b> skipped, <b data-tooltip='0%'>0</b> others
 </small>
 </div>
@@ -483,9 +376,9 @@ Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 9
 </div>
 </div>
 <div class="card-footer">
-<div><small data-tooltip='50%'><b>1</b> scenarios passed</small></div>
+<div><small data-tooltip='100%'><b>2</b> scenarios passed</small></div>
 <div>
-<small data-tooltip='50%'><b>1</b> scenarios failed,
+<small data-tooltip='0%'><b>0</b> scenarios failed,
 <b>0</b> skipped, <b data-tooltip='%'>0</b> others
 </small>
 </div>
@@ -503,10 +396,10 @@ Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 9
 </div>
 </div>
 <div class="card-footer">
-<div><small data-tooltip='45%'><b>5</b> steps passed</small></div>
+<div><small data-tooltip='100%'><b>10</b> steps passed</small></div>
 <div>
-<small data-tooltip='18%'><b>2</b> steps failed,
-<b>4</b> skipped, <b data-tooltip='%'>0</b> others
+<small data-tooltip='0%'><b>0</b> steps failed,
+<b>0</b> skipped, <b data-tooltip='%'>0</b> others
 </small>
 </div>
 </div>
@@ -522,7 +415,7 @@ Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 9
 </div></div>
 <script>
 var timeline = {
-"This feature is to get the CEO name from the OrangeHRM application":29.753,"This feature is to get pending timesheet":0.066
+"This feature is to get the CEO name from the OrangeHRM application":24.256,"This feature is to get pending timesheet":3.134
 };
 </script>
 <div class="row">
@@ -532,7 +425,7 @@ var timeline = {
 <div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
 <thead><tr class="bg-gray"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Others</th><th>Passed %</th></tr></thead><tbody>
 <tr>
-<td>@GetCEOName</td>
+<td>@timesheets</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -540,12 +433,12 @@ var timeline = {
 <td>100%</td>
 </tr>
 <tr>
-<td>@timesheets</td>
-<td>0</td>
+<td>@GetCEOName</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0%</td>
+<td>0</td>
+<td>100%</td>
 </tr>
 </tbody>
 </table></div>
@@ -556,21 +449,21 @@ var timeline = {
 <script>
 var statusGroup = {
 parentCount: 5,
-passParent: 1,
-failParent: 1,
+passParent: 2,
+failParent: 0,
 warningParent: 0,
 skipParent: 0,
 childCount: 5,
-passChild: 1,
-failChild: 1,
+passChild: 2,
+failChild: 0,
 warningChild: 0,
 skipChild: 0,
 infoChild: 0,
 grandChildCount: 5,
-passGrandChild: 5,
-failGrandChild: 2,
+passGrandChild: 10,
+failGrandChild: 0,
 warningGrandChild: 0,
-skipGrandChild: 4,
+skipGrandChild: 0,
 infoGrandChild: 0,
 eventsCount: 5,
 };

@@ -83,6 +83,7 @@ public class CommonUtils {
 		PageFactory.initElements(DriverManager.getDriver(), LoginPage.getInstance());
 		PageFactory.initElements(DriverManager.getDriver(), HomePage.getInstance());
 		PageFactory.initElements(DriverManager.getDriver(), DirectoryPage.getInstance());
+		PageFactory.initElements(DriverManager.getDriver(), TimesheetPage.getInstance());
 
 
 		/*

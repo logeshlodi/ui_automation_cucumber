@@ -7,5 +7,4 @@ public class Constants {
 	public static String USERNAME;
 	public static String PASSWORD;
 	
-
 }

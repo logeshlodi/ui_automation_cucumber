@@ -9,15 +9,6 @@ public class TimesheetPage {
 	
 	private static TimesheetPage TimesheetInstance = null;
 	
-	@FindBy(id="employee")
-	private WebElement EMPLOYEE_NAME;
-	
-	@FindBy(id="btnView")
-	private WebElement VIEW;
-	
-	@FindBy(xpath="//div[@class='message warning']")
-	private WebElement MESSAGE;	
-
 	public static TimesheetPage getInstance() {
 
 		if(TimesheetInstance == null) {
@@ -30,6 +21,15 @@ public class TimesheetPage {
 	private TimesheetPage() {
 
 	}
+	
+	@FindBy(id="employee")
+	private WebElement EMPLOYEE_NAME;
+	
+	@FindBy(id="btnView")
+	private WebElement VIEW;
+	
+	@FindBy(xpath="//div[@class='message warning']")
+	private WebElement MESSAGE;	
 	
 	public void enterEmployeeName(String name) {
 		CommonUtils.getInstance().highlightElement(EMPLOYEE_NAME);

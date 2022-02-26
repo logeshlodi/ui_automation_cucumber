@@ -23,41 +23,42 @@ import io.cucumber.java.Scenario;
 public class Common_StepDef {
 
 	//public static WebDriver driver;
-	
+
 	private static String scenarioName = null;
-	
+
 	public static String getScenarioName() {
-		
+
 		return scenarioName;
 	}
-	
+
 	private static final Logger LOGGER = LogManager.getLogger(Common_StepDef.class);
 
 	@Before
 	public void beforeScenario(Scenario scenario) {
 
 		LOGGER.info("Execution Started");
-		
+
 		try {
-			
+
 			scenarioName = scenario.getName();
 			LOGGER.info("Instantiation the CommonUtils");
 			//CommonUtils commonUtils = new CommonUtils();
+			
 			LOGGER.info("Loading the properties file");
 			CommonUtils.getInstance().loadProperties();
-			
+
 			//commonUtils.loadProperties();
 			//CommonUtils.loadProperties();
-			
+
 			LOGGER.info("Checking the Driver is null or not?");
 			//if(driver==null)
 			if(DriverManager.getDriver()==null) {
 				LOGGER.info("Driver is NULL, Instantiating it");
-			    DriverManager.launchBrowser();
-			    CommonUtils.getInstance().initWebElements();
-			    //commonUtils.initWebElements();
-			    
-			    login();
+				DriverManager.launchBrowser();
+				CommonUtils.getInstance().initWebElements();
+				//commonUtils.initWebElements();
+
+				login();
 			}
 
 		} catch (Exception e) {
@@ -69,7 +70,7 @@ public class Common_StepDef {
 	}
 
 	private void login() {
-		
+
 		DriverManager.getDriver().get(Constants.APP_URL);
 
 		LoginPage.getInstance().enterUserName(Constants.USERNAME);
@@ -89,24 +90,47 @@ public class Common_StepDef {
 		 */
 
 	}
-	
+
 	@AfterStep
 	public void attachScreenshot(Scenario scenario) {
-		
+
 		if(scenario.isFailed()) {
 			byte[] screenshotTaken = ((TakesScreenshot) DriverManager.getDriver()).getScreenshotAs(OutputType.BYTES);
 			scenario.attach(screenshotTaken, "image/png", "error screen");
 		}
 	}
-	
+
+
+
+	@After("@GetCEOName") 
+	public void afterScenario_GetCEOName(Scenario scenario)
+	{
+
+		if(scenario.isFailed()) { 
+			DriverManager.getDriver().quit(); 
+		}
+	}
+
+	@After("@timesheets") 
+	public void afterScenario_timesheets(Scenario scenario)
+	{
+
+		if(scenario.isFailed()) { 
+			DriverManager.getDriver().quit(); 
+		} 
+	}
+
+
+
 	/*
-	 * @After public void tearDown( ) { DriverManager.getDriver().quit(); }
+	 * @After public void afterScenario( ) { DriverManager.getDriver().quit(); }
 	 */
-	
+
+
 	/*public static void lauchBrowser() {
 
 		try {
-			
+
 			switch (Constants.BROWSER) {
 			case "chrome":
 				LOGGER.info("Launching "+ Constants.BROWSER);
