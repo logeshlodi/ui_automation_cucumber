@@ -1,8 +1,6 @@
 package com.utilities;
 
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -10,7 +8,6 @@ import java.util.Properties;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.checkerframework.common.reflection.qual.GetClass;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -25,7 +22,6 @@ import com.page_objects.HomePage;
 import com.page_objects.LoginPage;
 import com.page_objects.TimesheetPage;
 import com.step_definitions.Common_StepDef;
-import com.step_definitions.VerifyCEOName_StepDef;
 import com.webdriver.manager.DriverManager;
 
 public class CommonUtils {

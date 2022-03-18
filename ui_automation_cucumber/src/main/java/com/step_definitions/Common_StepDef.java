@@ -5,17 +5,12 @@ import org.apache.logging.log4j.Logger;
 import org.junit.Assert;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.opera.OperaDriver;
 
 import com.constants.Constants;
 import com.page_objects.LoginPage;
 import com.utilities.CommonUtils;
 import com.webdriver.manager.DriverManager;
 
-import io.cucumber.java.After;
 import io.cucumber.java.AfterStep;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
@@ -102,23 +97,17 @@ public class Common_StepDef {
 
 
 
-	@After("@GetCEOName") 
-	public void afterScenario_GetCEOName(Scenario scenario)
-	{
-
-		if(scenario.isFailed()) { 
-			DriverManager.getDriver().quit(); 
-		}
-	}
-
-	@After("@timesheets") 
-	public void afterScenario_timesheets(Scenario scenario)
-	{
-
-		if(scenario.isFailed()) { 
-			DriverManager.getDriver().quit(); 
-		} 
-	}
+	/*
+	 * @After("@GetCEOName") public void afterScenario_GetCEOName(Scenario scenario)
+	 * {
+	 * 
+	 * if(scenario.isFailed()) { DriverManager.getDriver().quit(); } }
+	 * 
+	 * @After("@timesheets") public void afterScenario_timesheets(Scenario scenario)
+	 * {
+	 * 
+	 * if(scenario.isFailed()) { DriverManager.getDriver().quit(); } }
+	 */
 
 
 

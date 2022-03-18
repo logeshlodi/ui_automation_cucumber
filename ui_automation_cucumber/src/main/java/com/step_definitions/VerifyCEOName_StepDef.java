@@ -3,12 +3,9 @@ package com.step_definitions;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.Assert;
-import org.openqa.selenium.support.ui.Select;
 
-import com.constants.Constants;
 import com.page_objects.DirectoryPage;
 import com.page_objects.HomePage;
-import com.page_objects.LoginPage;
 import com.utilities.CommonUtils;
 import com.webdriver.manager.DriverManager;
 
