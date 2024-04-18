@@ -43,9 +43,9 @@ public class LoginPage {
 	 */
 
 	// Using By Locators
-	By USERNAME = By.id("txtUsername");
-	By PASSWORD = By.id("txtPassword");
-	By LOGIN_BUTTON = By.id("btnLogin");
+	By USERNAME = By.xpath("//input[contains(@placeholder,'Username')]");
+	By PASSWORD = By.name("password");
+	By LOGIN_BUTTON = By.xpath("//button[@type='submit'][contains(.,'Login')]");
 
 	// Using Getter Methods
 	/*

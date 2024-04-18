@@ -68,6 +68,8 @@ public class Common_StepDef {
 
 		DriverManager.getDriver().get(Constants.APP_URL);
 
+		
+		LoginPage.getInstance().enterPassword(Constants.PASSWORD);
 		LoginPage.getInstance().enterUserName(Constants.USERNAME);
 		LoginPage.getInstance().enterPassword(Constants.PASSWORD);
 		LoginPage.getInstance().clickLoginButton();

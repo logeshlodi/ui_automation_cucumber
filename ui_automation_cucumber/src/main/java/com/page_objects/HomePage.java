@@ -22,10 +22,10 @@ public class HomePage {
 
 	}
 
-	@FindBy(linkText = "Directory")
+	@FindBy(xpath = "//a[contains(.,'Directory')]")
 	private WebElement DIRECTORY;
 	
-	@FindBy(linkText = "Time")
+	@FindBy(xpath = "//a[contains(.,'Time')]")
 	private WebElement TIME;
 
 	/*

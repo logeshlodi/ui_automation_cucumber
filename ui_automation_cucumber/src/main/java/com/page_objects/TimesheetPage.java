@@ -22,10 +22,10 @@ public class TimesheetPage {
 
 	}
 	
-	@FindBy(id="employee")
+	@FindBy(xpath="//input[@placeholder='Type for hints...']")
 	private WebElement EMPLOYEE_NAME;
 	
-	@FindBy(id="btnView")
+	@FindBy(xpath="//button[@type='submit'][contains(.,'View')]")
 	private WebElement VIEW;
 	
 	@FindBy(xpath="//div[@class='message warning']")
