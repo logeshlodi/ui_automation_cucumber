@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_ui:
+        description: Run the live OrangeHRM browser scenario (requires repository secrets)
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  framework:
+    name: Build and framework checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Verify the default offline suite
+        run: mvn --batch-mode --no-transfer-progress verify
+
+      - name: Upload Cucumber reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cucumber-reports
+          path: |
+            target/cucumber/
+            target/surefire-reports/
+            target/rerun.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+  ui:
+    name: Live browser scenario
+    needs: framework
+    if: github.event_name == 'workflow_dispatch' && inputs.run_ui
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HEADLESS: 'true'
+      ORANGEHRM_USERNAME: ${{ secrets.ORANGEHRM_USERNAME }}
+      ORANGEHRM_PASSWORD: ${{ secrets.ORANGEHRM_PASSWORD }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Verify UI credentials are configured
+        run: |
+          test -n "${ORANGEHRM_USERNAME}"
+          test -n "${ORANGEHRM_PASSWORD}"
+
+      - name: Run the live UI profile
+        run: mvn --batch-mode --no-transfer-progress verify -Pui
+
+      - name: Upload live UI reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-cucumber-reports
+          path: |
+            target/cucumber/
+            target/surefire-reports/
+            target/rerun.txt
+          if-no-files-found: warn
+          retention-days: 14

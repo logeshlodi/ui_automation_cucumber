@@ -1,1 +1,22 @@
+# Build output and generated reports
 /target/
+/allure-results/
+/test-output/
+/logs/
+/Log File/
+/Screenshots/
+/screenshot/
+*.log
+
+# Local secrets and temporary key-setup material
+.env
+.env.*
+!.env.example
+.codex-openai-key-state/
+
+# IDE metadata
+.classpath
+.project
+.settings/
+.idea/
+*.iml

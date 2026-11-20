@@ -1,131 +1,28 @@
 package com.page_objects;
 
+import java.net.URI;
 import java.time.Duration;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.utilities.CommonUtils;
-import com.webdriver.manager.DriverManager;
+public final class LoginPage extends BasePage {
+    private static final By USERNAME = By.cssSelector("input[name='username']");
+    private static final By PASSWORD = By.cssSelector("input[name='password']");
+    private static final By LOGIN_BUTTON = By.cssSelector("button[type='submit']");
 
-public class LoginPage {
+    public LoginPage(WebDriver driver, Duration timeout) {
+        super(driver, timeout);
+    }
 
-	WebDriver driver = DriverManager.getDriver();
+    public LoginPage open(URI url) {
+        driver.navigate().to(url.toString());
+        visible(USERNAME);
+        return this;
+    }
 
-	private static final Logger LOGGER = LogManager.getLogger(LoginPage.class);
-
-	private static LoginPage LoginInstance;
-
-	private LoginPage() {
-
-	}
-
-	public static LoginPage getInstance() {
-
-		if (LoginInstance == null) {
-			LoginInstance = new LoginPage();
-		}
-		return LoginInstance;
-
-	}
-
-	// Using Page Factory
-	/*
-	 * @FindBy(id="txtUsername") private WebElement USERNAME;
-	 * 
-	 * @FindBy(id="txtPassword") private WebElement PASSWORD;
-	 * 
-	 * @FindBy(id="btnLogin") private WebElement LOGIN_BUTTON;
-	 */
-
-	// Using By Locators
-	By USERNAME = By.xpath("//input[contains(@placeholder,'Username')]");
-	By PASSWORD = By.name("password");
-	By LOGIN_BUTTON = By.xpath("//button[@type='submit'][contains(.,'Login')]");
-
-	// Using Getter Methods
-	/*
-	 * public WebElement getUSERNAME() { return USERNAME; }
-	 * 
-	 * public WebElement getPASSWORD() { return PASSWORD; }
-	 * 
-	 * public WebElement getLOGIN_BUTTON() { return LOGIN_BUTTON; }
-	 */
-
-	public void enterUserName(String userName) {
-
-		try {
-
-			// For Page Factory
-			//CommonUtils.getInstance().highlightElement(USERNAME);
-			//USERNAME.sendKeys(userName);
-
-			// For By Locators
-			CommonUtils.getInstance().highlightElement(driver.findElement(USERNAME));
-			driver.findElement(USERNAME).sendKeys(userName);
-
-		} catch (Exception e) {
-			LOGGER.info("Element not found. Trying to find it for one more time using explicit wait");
-
-			try {
-				//Using Explicit Wait
-				WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-				wait.until(ExpectedConditions.visibilityOfElementLocated(USERNAME));
-
-			} catch (Exception e2) {
-				LOGGER.info("Element not found. Please check the locator used");
-			}
-		}
-	}
-
-	public void enterPassword(String password) {
-
-		try {
-
-			//CommonUtils.getInstance().highlightElement(PASSWORD);
-			//PASSWORD.sendKeys(password);
-
-			CommonUtils.getInstance().highlightElement(driver.findElement(PASSWORD));
-			driver.findElement(PASSWORD).sendKeys(password);
-
-		} catch (Exception e) {
-			LOGGER.info("Element not found. Trying to find it for one more time using explicit wait");
-
-			try {
-				WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-				wait.until(ExpectedConditions.visibilityOfElementLocated(PASSWORD));
-
-			} catch (Exception e2) {
-				LOGGER.info("Element not found. Please check the locator used");
-			}
-		}
-	}
-
-	public void clickLoginButton() {
-
-		try {
-
-			//CommonUtils.getInstance().highlightElement(LOGIN_BUTTON);
-			//LOGIN_BUTTON.click();
-
-			CommonUtils.getInstance().highlightElement(driver.findElement(LOGIN_BUTTON));
-			driver.findElement(LOGIN_BUTTON).click();
-
-		} catch (Exception e) {
-			LOGGER.info("Element not found. Trying to find it for one more time using explicit wait");
-
-			try {
-				WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-				wait.until(ExpectedConditions.visibilityOfElementLocated(LOGIN_BUTTON));
-
-			} catch (Exception e2) {
-				LOGGER.info("Element not found. Please check the locator used");
-			}
-		}
-	}
-
+    public void signIn(String username, String password) {
+        visible(USERNAME).sendKeys(username);
+        visible(PASSWORD).sendKeys(password);
+        click(LOGIN_BUTTON);
+    }
 }
