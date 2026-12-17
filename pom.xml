@@ -22,7 +22,7 @@
         <openai.version>5.0.0</openai.version>
 
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
-        <maven.surefire.plugin.version>3.6.1</maven.surefire.plugin.version>
+        <maven.surefire.plugin.version>3.7.0</maven.surefire.plugin.version>
         <cucumber.filter.tags>not @ui and not @ai</cucumber.filter.tags>
     </properties>
 
