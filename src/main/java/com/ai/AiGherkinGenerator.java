@@ -6,7 +6,7 @@ import com.openai.client.OpenAIClient;
 import com.openai.client.okhttp.OpenAIOkHttpClient;
 import com.openai.models.responses.Response;
 import com.openai.models.responses.ResponseCreateParams;
-import com.openai.models.responses.ResponseOutputText;
+import java.util.List;
 import java.util.stream.Collectors;
 
 /**
@@ -55,11 +55,13 @@ public final class AiGherkinGenerator {
                 .maxOutputTokens(500)
                 .build());
 
+        // openai-java 5 returns optional fields as Optional, including lists
         String draft = response.output().stream()
+                .flatMap(List::stream)
                 .flatMap(item -> item.message().stream())
-                .flatMap(message -> message.content().stream())
+                .flatMap(message -> message.content().stream().flatMap(List::stream))
                 .flatMap(content -> content.outputText().stream())
-                .map(ResponseOutputText::text)
+                .flatMap(outputText -> outputText.text().stream())
                 .collect(Collectors.joining())
                 .strip();
 
