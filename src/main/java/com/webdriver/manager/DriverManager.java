@@ -115,6 +115,9 @@ public final class DriverManager {
 
     private static EdgeOptions edgeOptions(boolean headless) {
         EdgeOptions options = new EdgeOptions();
+        // Edge is Chromium-based: in containers and CI runners it needs the same flags as Chrome,
+        // or it exits at start-up ("session not created: ... instance exited").
+        options.addArguments("--disable-dev-shm-usage", "--no-sandbox");
         options.setExperimentalOption("prefs", chromiumDownloadPreferences());
         if (headless) {
             options.addArguments("--headless=new");
