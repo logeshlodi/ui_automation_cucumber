@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.time.Duration;
+import java.util.Optional;
 import java.util.Properties;
 
 /**
@@ -17,6 +18,8 @@ public record FrameworkConfig(
         boolean headless,
         Duration timeout,
         boolean highlightElements,
+        Optional<URI> remoteUrl,
+        String practiceSiteHost,
         String username,
         String password,
         String openAiModel) {
@@ -29,9 +32,18 @@ public record FrameworkConfig(
                 Boolean.parseBoolean(resolve(properties, "headless", "HEADLESS")),
                 Duration.ofSeconds(Long.parseLong(resolve(properties, "timeout.seconds", "TIMEOUT_SECONDS"))),
                 Boolean.parseBoolean(resolve(properties, "highlight.elements", "HIGHLIGHT_ELEMENTS")),
+                Optional.of(LocalEnvironment.resolve("remote.url", "REMOTE_URL", ""))
+                        .filter(url -> !url.isBlank())
+                        .map(URI::create),
+                resolve(properties, "practice.site.host", "PRACTICE_SITE_HOST"),
                 LocalEnvironment.resolve("orangehrm.username", "ORANGEHRM_USERNAME", ""),
                 LocalEnvironment.resolve("orangehrm.password", "ORANGEHRM_PASSWORD", ""),
                 resolve(properties, "openai.model", "OPENAI_MODEL"));
+    }
+
+    /** True when browsers should be created on a Selenium Grid instead of this machine. */
+    public boolean isRemote() {
+        return remoteUrl.isPresent();
     }
 
     public boolean hasUiCredentials() {

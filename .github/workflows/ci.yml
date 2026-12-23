@@ -47,19 +47,25 @@ jobs:
           name: cucumber-reports
           path: |
             target/cucumber/
+            target/allure-results/
             target/surefire-reports/
             target/rerun.txt
           if-no-files-found: warn
           retention-days: 14
 
   lab:
-    name: Browser lessons (practice site)
+    name: Browser lessons (${{ matrix.browser }}, parallel)
     needs: framework
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # Chrome, Firefox and Edge come preinstalled on GitHub's Ubuntu runners.
+        browser: [chrome, firefox, edge]
     env:
       HEADLESS: 'true'
-      BROWSER: chrome
+      BROWSER: ${{ matrix.browser }}
       # Stops Selenium Manager from sending anonymous usage statistics.
       SE_AVOID_STATS: 'true'
 
@@ -74,18 +80,77 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Run the browser lessons against the bundled practice site
-        run: mvn --batch-mode --no-transfer-progress verify -Plab
+      - name: Run the browser lessons in parallel against the bundled practice site
+        run: mvn --batch-mode --no-transfer-progress verify -Plab -Dcucumber.parallel=true -Dcucumber.threads=4
 
       - name: Upload lab reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: lab-cucumber-reports
+          name: lab-reports-${{ matrix.browser }}
+          path: |
+            target/cucumber/
+            target/allure-results/
+            target/surefire-reports/
+            target/rerun.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+  grid:
+    name: Browser lessons on Selenium Grid
+    needs: framework
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      selenium:
+        image: selenium/standalone-chrome:4.55.0-20261212
+        ports:
+          - 4444:4444
+        # host.docker.internal lets the browser in the container reach the practice site on the runner.
+        options: >-
+          --shm-size=2gb
+          --add-host=host.docker.internal:host-gateway
+    env:
+      SE_AVOID_STATS: 'true'
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Wait for the Grid to be ready
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:4444/status | grep -q '"ready": *true'; then
+              echo "Selenium Grid is ready."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Selenium Grid did not become ready." >&2
+          exit 1
+
+      - name: Run the browser lessons on the Grid
+        run: >-
+          mvn --batch-mode --no-transfer-progress verify -Plab
+          -Dremote.url=http://localhost:4444
+          -Dpractice.site.host=host.docker.internal
+          "-Dcucumber.filter.tags=(@framework or @lab) and not @wip and not @local-browser"
+
+      - name: Upload Grid reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: grid-reports
           path: |
             target/cucumber/
             target/surefire-reports/
-            target/rerun.txt
           if-no-files-found: warn
           retention-days: 14
 

@@ -84,6 +84,52 @@ mvn verify -Pui -Dapp.url=https://your-environment.example/login
 
 The supported browser values are `chrome`, `edge`, and `firefox`. Selenium Manager obtains the appropriate driver automatically.
 
+## Enterprise execution
+
+### Parallel scenarios
+
+Each scenario gets its own browser through `ThreadLocal<WebDriver>` and its own `TestContext` through PicoContainer, so scenarios can run side by side:
+
+```powershell
+mvn verify -Plab -Dcucumber.parallel=true -Dcucumber.threads=4
+```
+
+### Cross-browser and Selenium Grid
+
+`docker-compose.yml` starts a Selenium Grid 4 hub with Chrome, Firefox and Edge nodes. Point the run at it with `remote.url`; the practice site is then reached through `host.docker.internal`:
+
+```powershell
+docker compose up -d
+mvn verify -Plab -Dremote.url=http://localhost:4444 -Dpractice.site.host=host.docker.internal -Dbrowser=firefox
+docker compose down
+```
+
+The Grid console is at http://localhost:4444/ui. Uploads work remotely through Selenium's `LocalFileDetector`. The download lesson is tagged `@local-browser`, because a remote browser saves files on the Grid node, not on your machine.
+
+### Reports
+
+Every run writes three kinds of report:
+
+| Report | Where | How to open |
+| --- | --- | --- |
+| Cucumber HTML | `target/cucumber/cucumber.html` | Open in a browser |
+| Allure | `target/allure-results/` | `mvn allure:report` (writes `target/site/allure-maven-plugin/index.html`) or `mvn allure:serve` |
+| JUnit XML and JSON | `target/cucumber/`, `target/surefire-reports/` | Read by CI servers such as Jenkins and Azure DevOps |
+
+### Re-running failed scenarios
+
+Cucumber's rerun plugin lists failed scenarios in `target/rerun.txt`. Re-run just those, with the same profile as the first run:
+
+```powershell
+.\scripts\rerun-failed.ps1 -Plab
+```
+
+```bash
+scripts/rerun-failed.sh -Plab
+```
+
+This is a deliberate, visible second run. The framework does not retry failures automatically, because silent retries hide flaky tests instead of fixing them.
+
 ## AI-assisted Gherkin drafting
 
 The `ai` profile turns acceptance criteria in a Cucumber Doc String into a Gherkin draft through the OpenAI Responses API. It is never run by default or in CI, because it makes a billable external API call.
@@ -115,7 +161,13 @@ mvn verify -Dcucumber.filter.tags="@framework and @smoke"
 
 ## GitHub Actions
 
-The [`CI`](.github/workflows/ci.yml) workflow runs the offline suite and then the `-Plab` browser lessons in headless Chrome on every push and pull request, with Java 25 and a cached Maven repository. It uploads Cucumber and Surefire reports even when the build fails.
+The [`CI`](.github/workflows/ci.yml) workflow runs on every push and pull request with Java 25 and a cached Maven repository:
+
+1. **Build and framework checks:** the offline `@framework` suite.
+2. **Browser lessons:** every `@lab` scenario in parallel, once each in headless Chrome, Firefox and Edge.
+3. **Selenium Grid:** the same lessons through a `selenium/standalone-chrome` service container.
+
+Cucumber, Allure and Surefire reports are uploaded even when the build fails.
 
 The live browser job is manual. Before dispatching it with `run_ui=true`, create these repository secrets:
 

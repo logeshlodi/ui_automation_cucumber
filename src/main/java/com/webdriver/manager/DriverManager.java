@@ -2,12 +2,15 @@ package com.webdriver.manager;
 
 import com.config.Browser;
 import com.config.FrameworkConfig;
+import java.net.MalformedURLException;
+import java.net.URI;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.Dimension;
+import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -15,6 +18,8 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebDriver;
 
 /** Creates one isolated browser session per executing test thread. */
 public final class DriverManager {
@@ -30,17 +35,22 @@ public final class DriverManager {
             return DRIVER.get();
         }
 
-        WebDriver driver = switch (configuration.browser()) {
-            case CHROME -> new ChromeDriver(chromeOptions(configuration.headless()));
-            case EDGE -> new EdgeDriver(edgeOptions(configuration.headless()));
-            case FIREFOX -> new FirefoxDriver(firefoxOptions(configuration.headless()));
+        // Factory: the same options object drives a local browser or a Selenium Grid node.
+        MutableCapabilities options = switch (configuration.browser()) {
+            case CHROME -> chromeOptions(configuration.headless());
+            case EDGE -> edgeOptions(configuration.headless());
+            case FIREFOX -> firefoxOptions(configuration.headless());
         };
+        WebDriver driver = configuration.remoteUrl()
+                .map(gridUrl -> remoteDriver(gridUrl, options))
+                .orElseGet(() -> localDriver(configuration.browser(), options));
 
         driver.manage().timeouts().implicitlyWait(Duration.ZERO);
         driver.manage().window().setSize(new Dimension(1920, 1080));
         DRIVER.set(driver);
-        LOGGER.info("Started {} browser in {} mode.", configuration.browser(),
-                configuration.headless() ? "headless" : "headed");
+        LOGGER.info("Started {} browser in {} mode on {}.", configuration.browser(),
+                configuration.headless() ? "headless" : "headed",
+                configuration.remoteUrl().map(url -> "the Selenium Grid at " + url).orElse("this machine"));
         return driver;
     }
 
@@ -50,6 +60,25 @@ public final class DriverManager {
             throw new IllegalStateException("No browser session is active for this test thread.");
         }
         return driver;
+    }
+
+    private static WebDriver localDriver(com.config.Browser browser, MutableCapabilities options) {
+        return switch (browser) {
+            case CHROME -> new ChromeDriver((ChromeOptions) options);
+            case EDGE -> new EdgeDriver((EdgeOptions) options);
+            case FIREFOX -> new FirefoxDriver((FirefoxOptions) options);
+        };
+    }
+
+    private static WebDriver remoteDriver(URI gridUrl, MutableCapabilities options) {
+        try {
+            RemoteWebDriver driver = new RemoteWebDriver(gridUrl.toURL(), options);
+            // Uploads: send local files to the remote browser instead of passing a path it cannot see.
+            driver.setFileDetector(new LocalFileDetector());
+            return driver;
+        } catch (MalformedURLException exception) {
+            throw new IllegalArgumentException("remote.url is not a valid URL: " + gridUrl, exception);
+        }
     }
 
     /** Where every browser saves downloaded files, so download lessons can find them. */

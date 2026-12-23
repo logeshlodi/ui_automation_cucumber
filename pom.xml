@@ -21,6 +21,13 @@
         <log4j.version>2.26.1</log4j.version>
         <openai.version>5.12.0</openai.version>
         <assertj.version>3.27.7</assertj.version>
+        <allure.version>3.2.0</allure.version>
+        <allure.maven.version>3.2.1</allure.maven.version>
+        <allure.commandline.version>2.46.2</allure.commandline.version>
+
+        <!-- Parallel scenarios: mvn verify -Plab -Dcucumber.parallel=true -Dcucumber.threads=4 -->
+        <cucumber.parallel>false</cucumber.parallel>
+        <cucumber.threads>4</cucumber.threads>
 
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
         <maven.surefire.plugin.version>3.7.0</maven.surefire.plugin.version>
@@ -80,6 +87,13 @@
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-picocontainer</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Allure: a richer, history-aware HTML report next to Cucumber's own report. -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-cucumber8-jvm</artifactId>
+            <version>${allure.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -151,12 +165,27 @@
                     <argLine>-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8</argLine>
                     <systemPropertyVariables>
                         <cucumber.filter.tags>${cucumber.filter.tags}</cucumber.filter.tags>
+                        <cucumber.execution.parallel.enabled>${cucumber.parallel}</cucumber.execution.parallel.enabled>
+                        <cucumber.execution.parallel.config.strategy>fixed</cucumber.execution.parallel.config.strategy>
+                        <cucumber.execution.parallel.config.fixed.parallelism>${cucumber.threads}</cucumber.execution.parallel.config.fixed.parallelism>
+                        <cucumber.execution.parallel.config.fixed.max-pool-size>${cucumber.threads}</cucumber.execution.parallel.config.fixed.max-pool-size>
+                        <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
                     </systemPropertyVariables>
                     <properties>
                         <configurationParameters>
                             cucumber.junit-platform.naming-strategy=long
                         </configurationParameters>
                     </properties>
+                </configuration>
+            </plugin>
+            <!-- mvn allure:report writes target/site/allure-maven-plugin; mvn allure:serve opens it. -->
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>${allure.maven.version}</version>
+                <configuration>
+                    <reportVersion>${allure.commandline.version}</reportVersion>
+                    <resultsDirectory>allure-results</resultsDirectory>
                 </configuration>
             </plugin>
         </plugins>

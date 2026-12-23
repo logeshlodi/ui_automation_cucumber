@@ -21,3 +21,6 @@
 .settings/
 .idea/
 *.iml
+
+# Allure command line downloaded by mvn allure:report
+/.allure/

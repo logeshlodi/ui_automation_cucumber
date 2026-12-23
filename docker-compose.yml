@@ -1,0 +1,47 @@
+# Selenium Grid 4 for remote and cross-browser runs.
+#   docker compose up -d
+#   mvn verify -Plab -Dremote.url=http://localhost:4444 -Dpractice.site.host=host.docker.internal -Dbrowser=firefox
+#   docker compose down
+# Grid console: http://localhost:4444/ui
+# Image tags are pinned to the Selenium version in pom.xml; Dependabot proposes updates.
+services:
+  selenium-hub:
+    image: selenium/hub:4.55.0-20261212
+    ports:
+      - "4442:4442"
+      - "4443:4443"
+      - "4444:4444"
+
+  chrome:
+    image: selenium/node-chrome:4.55.0-20261212
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_NODE_MAX_SESSIONS: 2
+    extra_hosts:
+      # Lets the browser reach the practice site served by the test run on your machine.
+      - "host.docker.internal:host-gateway"
+
+  firefox:
+    image: selenium/node-firefox:4.55.0-20261212
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_NODE_MAX_SESSIONS: 2
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  edge:
+    image: selenium/node-edge:4.55.0-20261212
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_NODE_MAX_SESSIONS: 2
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

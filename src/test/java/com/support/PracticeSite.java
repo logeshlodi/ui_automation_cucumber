@@ -22,15 +22,24 @@ public final class PracticeSite {
     private PracticeSite() {
     }
 
-    public static synchronized URI start() {
+    /**
+     * Starts the server once per test run. When the browser runs on this machine the server only
+     * listens on the loopback address. When a browser in Docker needs to reach it (for example
+     * through host.docker.internal), it listens on all interfaces instead.
+     */
+    public static synchronized URI start(String advertisedHost) {
+        boolean loopbackOnly = "127.0.0.1".equals(advertisedHost) || "localhost".equals(advertisedHost);
         if (server == null) {
+            InetSocketAddress address = loopbackOnly
+                    ? new InetSocketAddress(InetAddress.getLoopbackAddress(), 0)
+                    : new InetSocketAddress(0);
             server = SimpleFileServer.createFileServer(
-                    new InetSocketAddress(InetAddress.getLoopbackAddress(), 0),
+                    address,
                     siteRoot(),
                     SimpleFileServer.OutputLevel.NONE);
             server.start();
         }
-        return URI.create("http://127.0.0.1:%d/".formatted(server.getAddress().getPort()));
+        return URI.create("http://%s:%d/".formatted(advertisedHost, server.getAddress().getPort()));
     }
 
     public static synchronized void stop() {
