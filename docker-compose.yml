@@ -25,7 +25,7 @@ services:
       - "host.docker.internal:host-gateway"
 
   firefox:
-    image: selenium/node-firefox:4.55.0-20261212
+    image: selenium/node-firefox:161.0-20261212
     shm_size: 2gb
     depends_on:
       - selenium-hub
