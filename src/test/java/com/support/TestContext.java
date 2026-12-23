@@ -1,0 +1,39 @@
+package com.support;
+
+import com.config.FrameworkConfig;
+import com.webdriver.manager.DriverManager;
+import java.net.URI;
+import org.openqa.selenium.WebDriver;
+
+/**
+ * Per-scenario shared state, injected by cucumber-picocontainer into every step class and hook
+ * that asks for it in its constructor.
+ *
+ * <p>Before this, each step method called {@code FrameworkConfig.load()} again and kept its own
+ * copy in a field. Dependency injection gives every class in one scenario the same objects, and
+ * a fresh set for the next scenario, which keeps scenarios isolated.
+ */
+public class TestContext {
+    private final FrameworkConfig configuration = FrameworkConfig.load();
+    private URI practiceSite;
+
+    public FrameworkConfig config() {
+        return configuration;
+    }
+
+    public WebDriver driver() {
+        return DriverManager.getDriver();
+    }
+
+    void usePracticeSite(URI baseUrl) {
+        this.practiceSite = baseUrl;
+    }
+
+    /** Resolves a page of the bundled practice site, for example {@code practicePage("directory.html")}. */
+    public URI practicePage(String path) {
+        if (practiceSite == null) {
+            throw new IllegalStateException("The practice site only runs for scenarios tagged @lab.");
+        }
+        return practiceSite.resolve(path);
+    }
+}

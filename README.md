@@ -10,6 +10,8 @@ A modern Java UI automation starter built with [Selenium](https://www.selenium.d
 - Cucumber 8 on the JUnit Platform instead of deprecated JUnit 4 runners
 - Built-in Cucumber HTML, JSON, JUnit XML, and rerun-file reporting
 - A default offline framework suite that is safe for pull requests
+- Browser lessons (`-Plab`) that run against a bundled practice site served locally, so they work offline and in CI
+- PicoContainer dependency injection, so step classes share one `TestContext` per scenario
 - An opt-in live OrangeHRM login scenario, with secrets supplied only at runtime
 - An opt-in AI Gherkin drafting scenario that uses the Responses API only when explicitly selected
 - GitHub Actions CI, report artifacts, and Dependabot for Maven and workflow updates
@@ -31,6 +33,24 @@ mvn --batch-mode --no-transfer-progress verify
 ```
 
 The default profile runs the offline `@framework` scenarios only. Reports are written to `target/cucumber/` and `target/surefire-reports/`.
+
+## Run the browser lessons (practice site)
+
+The `lab` profile starts a small HTTP server on a free local port (the JDK's built-in `SimpleFileServer`) that serves `src/test/resources/practice-site/`, then runs every `@lab` scenario against it. It needs Chrome, Edge or Firefox installed, but no internet connection and no credentials.
+
+```powershell
+mvn --batch-mode --no-transfer-progress verify -Plab
+mvn verify -Plab -Dbrowser=firefox -Dheadless=false -Dhighlight.elements=true
+```
+
+`highlight.elements=true` outlines each element before Selenium uses it, which helps while you watch a headed run.
+
+| Lesson | Feature | What it teaches |
+| --- | --- | --- |
+| Explicit waits | `06_waits/Pending_Timesheet.feature` | Waiting for a delayed result instead of sleeping |
+| Drop-downs | `14_forms_dropdowns/Directory_Search.feature` | `Select` by visible text, value and index (Strategy pattern) |
+
+These two lessons restore the original "Verify CEO name" and "Verify pending timesheet" scenarios, which were removed in November 2026. They now assert their results; the original versions only logged a mismatch and passed.
 
 ## Run live UI tests
 
@@ -66,11 +86,12 @@ mvn --batch-mode --no-transfer-progress verify -Pai
 
 | Topic | Example |
 | --- | --- |
-| Tags and profile selection | `@framework`, `@ui`, and `@ai` |
-| Scenario Outline | `Framework_Configuration.feature` |
-| Background | `Login.feature` |
+| Tags and profile selection | `@framework`, `@lab`, `@ui`, and `@ai` |
+| Scenario Outline | `Framework_Configuration.feature`, `Directory_Search.feature` |
+| Background | `OrangeHRM_Login.feature`, `Pending_Timesheet.feature` |
+| Dependency injection | `TestContext` with `cucumber-picocontainer` |
 | Doc String | `Ai_Gherkin_Drafting.feature` |
-| Hooks and failure attachments | `UiHooks` |
+| Hooks and failure attachments | `BrowserHooks` |
 | Cucumber reporting and reruns | `cucumber.properties` |
 
 Run a tag expression without changing the POM:
@@ -81,7 +102,7 @@ mvn verify -Dcucumber.filter.tags="@framework and @smoke"
 
 ## GitHub Actions
 
-The [`CI`](.github/workflows/ci.yml) workflow runs the offline suite on pushes and pull requests with Java 25 and a cached Maven repository. It uploads Cucumber and Surefire reports even when the build fails.
+The [`CI`](.github/workflows/ci.yml) workflow runs the offline suite and then the `-Plab` browser lessons in headless Chrome on every push and pull request, with Java 25 and a cached Maven repository. It uploads Cucumber and Surefire reports even when the build fails.
 
 The live browser job is manual. Before dispatching it with `run_ui=true`, create these repository secrets:
 
@@ -97,12 +118,15 @@ src/
 ├── main/
 │   ├── java/com/ai/                 # Optional OpenAI-backed Gherkin drafting
 │   ├── java/com/config/             # Configuration and safe local env resolution
-│   ├── java/com/page_objects/       # Browser page objects
+│   ├── java/com/page_objects/       # Page objects (OrangeHRM) and practice/ pages
+│   ├── java/com/utilities/          # Drop-down strategies and JavaScript helpers
 │   └── java/com/webdriver/manager/  # Thread-local browser lifecycle
 └── test/
     ├── java/com/runner/             # JUnit Platform Cucumber suite
-    ├── java/com/steps/              # Hooks and step definitions
-    └── resources/features/          # Gherkin features
+    ├── java/com/steps/              # Step definitions
+    ├── java/com/support/            # TestContext, browser hooks, practice-site server
+    ├── resources/features/          # Gherkin features, numbered in learning order
+    └── resources/practice-site/     # Static pages the @lab lessons run against
 ```
 
 ## Maintaining dependencies
