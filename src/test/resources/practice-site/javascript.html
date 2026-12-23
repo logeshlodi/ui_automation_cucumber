@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JavaScript execution</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>JavaScript execution</h1>
+  <p>Scroll down to find the hidden offer.</p>
+  <div style="height:2500px;"></div>
+  <button id="claim-offer" type="button">Claim offer</button>
+  <p id="offer-status">Offer not claimed</p>
+  <input id="readonly-code" value="SAVE-2026" readonly>
+  <script>
+    document.getElementById('claim-offer').addEventListener('click', () =>
+      document.getElementById('offer-status').textContent = 'Offer claimed');
+  </script>
+</body>
+</html>

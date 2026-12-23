@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Frame content</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <label for="note">Note</label>
+  <input id="note" autocomplete="off">
+  <button id="save-note" type="button">Save</button>
+  <p id="saved-note"></p>
+  <iframe id="nested-frame" src="nested-frame.html" title="Nested" style="width:90%;height:70px;"></iframe>
+  <script>
+    document.getElementById('save-note').addEventListener('click', () =>
+      document.getElementById('saved-note').textContent = 'Saved: ' + document.getElementById('note').value);
+  </script>
+</body>
+</html>

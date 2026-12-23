@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Actions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Mouse and keyboard actions</h1>
+  <nav>
+    <button id="menu">Settings</button>
+    <ul id="submenu" hidden><li><a href="#" id="logout">Log out</a></li></ul>
+  </nav>
+  <p><button id="double-click-me">Double-click me</button> <span id="double-click-result"></span></p>
+  <p><button id="right-click-me">Right-click me</button> <span id="right-click-result"></span></p>
+  <p><label for="shortcut-box">Press Shift + A</label><input id="shortcut-box" autocomplete="off"> <span id="shortcut-result"></span></p>
+  <div style="display:flex; gap:2rem; margin-top:1rem;">
+    <div id="draggable" style="width:90px;height:60px;background:#1a73e8;color:#fff;display:flex;align-items:center;justify-content:center;position:relative;user-select:none;">Card</div>
+    <div id="drop-zone" style="width:160px;height:90px;border:2px dashed #7b8794;display:flex;align-items:center;justify-content:center;">Drop here</div>
+  </div>
+  <script>
+    const menu = document.getElementById('menu');
+    const submenu = document.getElementById('submenu');
+    menu.addEventListener('mouseenter', () => submenu.hidden = false);
+    document.querySelector('nav').addEventListener('mouseleave', () => submenu.hidden = true);
+
+    document.getElementById('double-click-me').addEventListener('dblclick', () =>
+      document.getElementById('double-click-result').textContent = 'Double-clicked');
+    document.getElementById('right-click-me').addEventListener('contextmenu', event => {
+      event.preventDefault();
+      document.getElementById('right-click-result').textContent = 'Context menu opened';
+    });
+    document.getElementById('shortcut-box').addEventListener('keydown', event => {
+      if (event.shiftKey && event.key === 'A') {
+        document.getElementById('shortcut-result').textContent = 'Shortcut received';
+      }
+    });
+
+    // Mouse-event drag and drop. Native HTML5 drag events are not fired by WebDriver's
+    // Actions API, so practice pages use mousedown / mousemove / mouseup instead.
+    const card = document.getElementById('draggable');
+    const zone = document.getElementById('drop-zone');
+    let dragging = false;
+    card.addEventListener('mousedown', () => dragging = true);
+    document.addEventListener('mouseup', event => {
+      if (!dragging) return;
+      dragging = false;
+      const box = zone.getBoundingClientRect();
+      if (event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom) {
+        zone.textContent = 'Dropped!';
+      }
+    });
+  </script>
+</body>
+</html>

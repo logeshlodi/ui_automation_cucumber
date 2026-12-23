@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Registration form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Event registration</h1>
+  <form id="registration" onsubmit="return false;">
+    <label for="full-name">Full name</label>
+    <input id="full-name" name="fullName" autocomplete="off">
+    <label for="track">Track</label>
+    <select id="track" name="track">
+      <option value="">-- Select --</option>
+      <option>Selenium</option>
+      <option>Playwright</option>
+      <option>API testing</option>
+    </select>
+    <fieldset>
+      <legend>Session</legend>
+      <label><input type="radio" name="session" value="Morning"> Morning</label>
+      <label><input type="radio" name="session" value="Afternoon"> Afternoon</label>
+    </fieldset>
+    <label><input type="checkbox" id="newsletter" name="newsletter"> Send me the newsletter</label>
+    <button id="register" type="submit">Register</button>
+  </form>
+  <p id="registration-summary"></p>
+  <script>
+    document.getElementById('register').addEventListener('click', () => {
+      const name = document.getElementById('full-name').value.trim();
+      const track = document.getElementById('track').value;
+      const session = document.querySelector('input[name=session]:checked');
+      const summary = document.getElementById('registration-summary');
+      if (!name || !track || !session) {
+        summary.textContent = 'Please complete all required fields';
+        return;
+      }
+      const newsletter = document.getElementById('newsletter').checked ? 'with newsletter' : 'without newsletter';
+      summary.textContent = `${name} registered for ${track} (${session.value}) ${newsletter}`;
+    });
+  </script>
+</body>
+</html>
