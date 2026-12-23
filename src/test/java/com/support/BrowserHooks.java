@@ -24,7 +24,7 @@ public class BrowserHooks {
 
     @Before("@lab")
     public void startLabBrowser() {
-        context.usePracticeSite(PracticeSite.start());
+        context.usePracticeSite(PracticeSite.start(context.config().practiceSiteHost()));
         DriverManager.start(context.config());
     }
 
