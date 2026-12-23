@@ -13,7 +13,7 @@ services:
       - "4444:4444"
 
   chrome:
-    image: selenium/node-chrome:4.55.0-20261212
+    image: selenium/node-chrome:159.0-chromedriver-159.0-20261212
     shm_size: 2gb
     depends_on:
       - selenium-hub
