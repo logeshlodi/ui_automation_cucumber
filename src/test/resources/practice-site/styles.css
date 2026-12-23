@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #1f2933; }
+h1 { font-size: 1.5rem; }
+label { display: block; margin: 1rem 0 .25rem; font-weight: 600; }
+select, input, button { font: inherit; padding: .4rem .6rem; }
+button { margin-top: 1rem; cursor: pointer; }
+.employee-card { border: 1px solid #cbd2d9; border-radius: 6px; padding: .5rem 1rem; margin: .5rem 0; list-style: none; }
+.message.warning { background: #fff3cd; border: 1px solid #ffe08a; padding: .5rem 1rem; margin-top: 1rem; }
+table { border-collapse: collapse; margin-top: 1rem; }
+th, td { border: 1px solid #cbd2d9; padding: .4rem .8rem; text-align: left; }

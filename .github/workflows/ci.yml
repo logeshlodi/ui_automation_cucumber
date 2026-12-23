@@ -52,6 +52,43 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  lab:
+    name: Browser lessons (practice site)
+    needs: framework
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HEADLESS: 'true'
+      BROWSER: chrome
+      # Stops Selenium Manager from sending anonymous usage statistics.
+      SE_AVOID_STATS: 'true'
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Run the browser lessons against the bundled practice site
+        run: mvn --batch-mode --no-transfer-progress verify -Plab
+
+      - name: Upload lab reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lab-cucumber-reports
+          path: |
+            target/cucumber/
+            target/surefire-reports/
+            target/rerun.txt
+          if-no-files-found: warn
+          retention-days: 14
+
   ui:
     name: Live browser scenario
     needs: framework
@@ -60,6 +97,7 @@ jobs:
     timeout-minutes: 20
     env:
       HEADLESS: 'true'
+      SE_AVOID_STATS: 'true'
       ORANGEHRM_USERNAME: ${{ secrets.ORANGEHRM_USERNAME }}
       ORANGEHRM_PASSWORD: ${{ secrets.ORANGEHRM_PASSWORD }}
 

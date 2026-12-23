@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Employee Timesheets</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Employee Timesheets</h1>
+  <form id="timesheet-search" onsubmit="return false;">
+    <label for="employee-name">Employee Name</label>
+    <input id="employee-name" type="text" placeholder="Type for hints..." autocomplete="off">
+    <button type="submit" id="view">View</button>
+  </form>
+
+  <div id="outcome" aria-live="polite"></div>
+
+  <script>
+    const pending = {
+      'linda anderson': [{ period: '2026-12-14 - 2026-12-20', status: 'Submitted' }]
+    };
+
+    document.getElementById('view').addEventListener('click', () => {
+      const name = document.getElementById('employee-name').value.trim().toLowerCase();
+      const outcome = document.getElementById('outcome');
+      outcome.replaceChildren();
+
+      // A delayed answer: the step that reads it has to wait, not sleep.
+      setTimeout(() => {
+        const rows = pending[name];
+        if (!rows) {
+          const message = document.createElement('div');
+          message.className = 'message warning';
+          message.textContent = 'No Timesheets Found';
+          outcome.append(message);
+          return;
+        }
+        const table = document.createElement('table');
+        table.id = 'pending-timesheets';
+        table.innerHTML = '<thead><tr><th>Period</th><th>Status</th></tr></thead><tbody></tbody>';
+        for (const row of rows) {
+          const tr = document.createElement('tr');
+          const period = document.createElement('td');
+          period.className = 'period';
+          period.textContent = row.period;
+          const status = document.createElement('td');
+          status.textContent = row.status;
+          tr.append(period, status);
+          table.tBodies[0].append(tr);
+        }
+        outcome.append(table);
+      }, 600);
+    });
+  </script>
+</body>
+</html>
