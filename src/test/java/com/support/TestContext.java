@@ -3,6 +3,7 @@ package com.support;
 import com.config.FrameworkConfig;
 import com.webdriver.manager.DriverManager;
 import java.net.URI;
+import java.time.Duration;
 import org.openqa.selenium.WebDriver;
 
 /**
@@ -21,12 +22,28 @@ public class TestContext {
         return configuration;
     }
 
+    /** Constructor shape shared by every practice page object, so {@link #page} can build any of them. */
+    @FunctionalInterface
+    public interface PageConstructor<T> {
+        T create(WebDriver driver, Duration timeout, boolean highlight);
+    }
+
+    /** Small factory: {@code context.page(TablesPage::new)} wires the driver and settings in once. */
+    public <T> T page(PageConstructor<T> constructor) {
+        return constructor.create(driver(), configuration.timeout(), configuration.highlightElements());
+    }
+
     public WebDriver driver() {
         return DriverManager.getDriver();
     }
 
     void usePracticeSite(URI baseUrl) {
         this.practiceSite = baseUrl;
+    }
+
+    /** Opens a page of the bundled practice site in the current browser. */
+    public void openPracticePage(String path) {
+        driver().navigate().to(practicePage(path).toString());
     }
 
     /** Resolves a page of the bundled practice site, for example {@code practicePage("directory.html")}. */

@@ -2,7 +2,9 @@ package com.webdriver.manager;
 
 import com.config.Browser;
 import com.config.FrameworkConfig;
+import java.nio.file.Path;
 import java.time.Duration;
+import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.Dimension;
@@ -18,6 +20,7 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 public final class DriverManager {
     private static final Logger LOGGER = LogManager.getLogger(DriverManager.class);
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
+    private static final Path DOWNLOAD_DIRECTORY = Path.of("target", "downloads").toAbsolutePath();
 
     private DriverManager() {
     }
@@ -49,6 +52,11 @@ public final class DriverManager {
         return driver;
     }
 
+    /** Where every browser saves downloaded files, so download lessons can find them. */
+    public static Path downloadDirectory() {
+        return DOWNLOAD_DIRECTORY;
+    }
+
     public static boolean hasDriver() {
         return DRIVER.get() != null;
     }
@@ -69,6 +77,7 @@ public final class DriverManager {
     private static ChromeOptions chromeOptions(boolean headless) {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--disable-dev-shm-usage", "--no-sandbox");
+        options.setExperimentalOption("prefs", chromiumDownloadPreferences());
         if (headless) {
             options.addArguments("--headless=new");
         }
@@ -77,6 +86,7 @@ public final class DriverManager {
 
     private static EdgeOptions edgeOptions(boolean headless) {
         EdgeOptions options = new EdgeOptions();
+        options.setExperimentalOption("prefs", chromiumDownloadPreferences());
         if (headless) {
             options.addArguments("--headless=new");
         }
@@ -85,9 +95,19 @@ public final class DriverManager {
 
     private static FirefoxOptions firefoxOptions(boolean headless) {
         FirefoxOptions options = new FirefoxOptions();
+        options.addPreference("browser.download.folderList", 2);
+        options.addPreference("browser.download.dir", DOWNLOAD_DIRECTORY.toString());
+        options.addPreference("browser.download.useDownloadDir", true);
+        options.addPreference("browser.helperApps.neverAsk.saveToDisk", "text/plain,application/octet-stream");
         if (headless) {
             options.addArguments("-headless");
         }
         return options;
+    }
+
+    private static Map<String, Object> chromiumDownloadPreferences() {
+        return Map.of(
+                "download.default_directory", DOWNLOAD_DIRECTORY.toString(),
+                "download.prompt_for_download", false);
     }
 }

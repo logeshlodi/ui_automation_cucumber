@@ -20,6 +20,7 @@
         <selenium.version>4.55.0</selenium.version>
         <log4j.version>2.26.1</log4j.version>
         <openai.version>5.12.0</openai.version>
+        <assertj.version>3.27.7</assertj.version>
 
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
         <maven.surefire.plugin.version>3.7.0</maven.surefire.plugin.version>
@@ -94,6 +95,13 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- AssertJ: fluent assertions and soft assertions (report every failure, not just the first). -->
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${assertj.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

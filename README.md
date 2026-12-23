@@ -45,12 +45,25 @@ mvn verify -Plab -Dbrowser=firefox -Dheadless=false -Dhighlight.elements=true
 
 `highlight.elements=true` outlines each element before Selenium uses it, which helps while you watch a headed run.
 
-| Lesson | Feature | What it teaches |
-| --- | --- | --- |
-| Explicit waits | `06_waits/Pending_Timesheet.feature` | Waiting for a delayed result instead of sleeping |
-| Drop-downs | `14_forms_dropdowns/Directory_Search.feature` | `Select` by visible text, value and index (Strategy pattern) |
+| # | Lesson | Feature | What it teaches |
+| --- | --- | --- | --- |
+| 04 | Locators | `04_locators/Locators.feature` | id, name, CSS, XPath, class, tag, link text, relative locators |
+| 05 | Assertions | `05_assertions/Soft_Assertions.feature` | AssertJ soft assertions across one screen |
+| 06 | Explicit waits | `06_waits/Pending_Timesheet.feature` | Waiting for a delayed result instead of sleeping |
+| 07 | Actions | `07_actions/Mouse_And_Keyboard_Actions.feature` | Hover, double-click, right-click, keyboard chords, drag and drop |
+| 08 | Frames | `08_frames/Frames.feature` | Switch by id, name and element; nested frames; back to the page |
+| 09 | Windows | `09_windows/Windows_And_Tabs.feature` | Window handles, new tabs, returning to the original |
+| 10 | Alerts | `10_alerts/Alerts.feature` | alert, confirm and prompt dialogs |
+| 11 | JavaScript | `11_javascript/JavaScript_Execution.feature` | Scrolling and reading values with JavascriptExecutor |
+| 12 | Shadow DOM | `12_shadow_dom/Shadow_DOM.feature` | `getShadowRoot()` and CSS inside a web component |
+| 13 | Tables | `13_tables/Tables.feature` | Reading a table into rows and comparing with a data table |
+| 14 | Forms and drop-downs | `14_forms_dropdowns/Directory_Search.feature` | `Select` by visible text, value and index (Strategy pattern) |
+| 15 | Upload and download | `15_upload_download/Upload_And_Download.feature` | `sendKeys` to a file input; browser download folder |
+| 16 | Data-driven tests | `16_data_driven/Registration.feature` | Data tables, Scenario Outlines and named Examples blocks |
 
-These two lessons restore the original "Verify CEO name" and "Verify pending timesheet" scenarios, which were removed in November 2026. They now assert their results; the original versions only logged a mismatch and passed.
+The numbers follow the learning roadmap, so gaps (01 to 03 cover installation, setup and basics in the docs) are intentional.
+
+Lessons 06 and 14 restore the original "Verify CEO name" and "Verify pending timesheet" scenarios, which were removed in November 2026. They now assert their results; the original versions only logged a mismatch and passed.
 
 ## Run live UI tests
 

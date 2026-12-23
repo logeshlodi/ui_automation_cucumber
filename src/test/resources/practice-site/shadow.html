@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shadow DOM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Shadow DOM</h1>
+  <user-badge id="badge"></user-badge>
+  <script>
+    customElements.define('user-badge', class extends HTMLElement {
+      connectedCallback() {
+        const root = this.attachShadow({ mode: 'open' });
+        root.innerHTML = `
+          <style>.name { font-weight: 600; }</style>
+          <span class="name">Arun Kumar</span>
+          <button class="follow" type="button">Follow</button>
+          <span class="status"></span>`;
+        root.querySelector('.follow').addEventListener('click', () =>
+          root.querySelector('.status').textContent = 'Following');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Upload and download</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Upload and download</h1>
+  <label for="file-input">Choose a file</label>
+  <input id="file-input" type="file">
+  <p id="uploaded-file"></p>
+  <p><a id="download-link" href="files/sample-report.txt" download>Download the sample report</a></p>
+  <script>
+    document.getElementById('file-input').addEventListener('change', event => {
+      const file = event.target.files[0];
+      document.getElementById('uploaded-file').textContent = file ? 'Selected: ' + file.name : '';
+    });
+  </script>
+</body>
+</html>
