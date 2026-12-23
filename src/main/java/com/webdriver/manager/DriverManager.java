@@ -9,7 +9,6 @@ import java.time.Duration;
 import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.openqa.selenium.Dimension;
 import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -25,6 +24,7 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 public final class DriverManager {
     private static final Logger LOGGER = LogManager.getLogger(DriverManager.class);
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
+    private static final String WINDOW_SIZE = "--window-size=1920,1080";
     private static final Path DOWNLOAD_DIRECTORY = Path.of("target", "downloads").toAbsolutePath();
 
     private DriverManager() {
@@ -46,7 +46,8 @@ public final class DriverManager {
                 .orElseGet(() -> localDriver(configuration.browser(), options));
 
         driver.manage().timeouts().implicitlyWait(Duration.ZERO);
-        driver.manage().window().setSize(new Dimension(1920, 1080));
+        // The window size is a start-up argument (see the options below), not a setSize() call:
+        // resizing several fresh headless Edge windows at once can hang until the HTTP timeout.
         DRIVER.set(driver);
         LOGGER.info("Started {} browser in {} mode on {}.", configuration.browser(),
                 configuration.headless() ? "headless" : "headed",
@@ -105,7 +106,7 @@ public final class DriverManager {
 
     private static ChromeOptions chromeOptions(boolean headless) {
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--disable-dev-shm-usage", "--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage", "--no-sandbox", WINDOW_SIZE);
         options.setExperimentalOption("prefs", chromiumDownloadPreferences());
         if (headless) {
             options.addArguments("--headless=new");
@@ -117,7 +118,7 @@ public final class DriverManager {
         EdgeOptions options = new EdgeOptions();
         // Edge is Chromium-based: in containers and CI runners it needs the same flags as Chrome,
         // or it exits at start-up ("session not created: ... instance exited").
-        options.addArguments("--disable-dev-shm-usage", "--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage", "--no-sandbox", WINDOW_SIZE);
         options.setExperimentalOption("prefs", chromiumDownloadPreferences());
         if (headless) {
             options.addArguments("--headless=new");
@@ -127,6 +128,7 @@ public final class DriverManager {
 
     private static FirefoxOptions firefoxOptions(boolean headless) {
         FirefoxOptions options = new FirefoxOptions();
+        options.addArguments("--width=1920", "--height=1080");
         options.addPreference("browser.download.folderList", 2);
         options.addPreference("browser.download.dir", DOWNLOAD_DIRECTORY.toString());
         options.addPreference("browser.download.useDownloadDir", true);
