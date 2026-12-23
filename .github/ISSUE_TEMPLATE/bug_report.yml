@@ -1,0 +1,30 @@
+name: Bug report
+description: An example fails, gives the wrong result or no longer matches the docs.
+labels: [bug]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson or file
+      placeholder: 08_frames/Frames.feature
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: mvn verify -Plab -Dbrowser=firefox
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: Paste the failing step and error. Remove any credentials first.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Windows 11, JDK 25, Maven 3.9.11, Chrome 159
